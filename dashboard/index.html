@@ -1,15 +1,82 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar: pre-token protocols ranked by implied value</title>
+<title>Token Radar — pre-token DeFi, ranked by implied launch value</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"><noscript><p class="noscript">Token Radar needs JavaScript: the board, the filters and the detail views are rendered in the page.</p></noscript></main>
-<script src="../data.js"></script>
+<header class="top">
+  <div class="brand">
+    <h1>TOKEN<span> RADAR</span></h1>
+    <p>Pre-token DeFi protocols, ranked by implied token-launch value.</p>
+  </div>
+  <div class="meta">
+    <div><span class="k">SNAPSHOT</span><span id="asof">—</span></div>
+    <div><span class="k">SOURCE</span><span>DefiLlama, sealed</span></div>
+    <div><span class="k">MODEL</span><span>radar-2</span></div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button id="tab-pre" class="tab on" type="button">Pre-token board</button>
+  <button id="tab-live" class="tab" type="button">Calibration · live tokens</button>
+</nav>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="Search a protocol…" aria-label="Search protocols">
+  <select id="cat" aria-label="Filter by category"><option value="">All categories</option></select>
+  <select id="chain" aria-label="Filter by chain"><option value="">All chains</option></select>
+  <select id="sort" aria-label="Sort the board">
+    <option value="value">Sort: implied value ↓</option>
+    <option value="tvl">Sort: TVL ↓</option>
+    <option value="growth">Sort: 7-day growth ↓</option>
+    <option value="name">Sort: name A–Z</option>
+  </select>
+  <label class="watch"><input id="watch" type="checkbox"> Watchlist only</label>
+</section>
+
+<p id="count" class="count"></p>
+
+<main>
+  <table class="board">
+    <thead>
+      <tr>
+        <th class="num">#</th>
+        <th>Protocol</th>
+        <th>Category</th>
+        <th>Chains</th>
+        <th class="num">TVL</th>
+        <th class="num">7d</th>
+        <th class="num">Implied value</th>
+      </tr>
+    </thead>
+    <tbody id="board"></tbody>
+  </table>
+  <p id="empty" class="empty" hidden>No protocol matches this filter.</p>
+</main>
+
+<aside id="drawer" class="drawer" hidden aria-label="Protocol detail">
+  <button id="drawer-close" class="drawer-close" type="button" aria-label="Close detail">×</button>
+  <h2 id="d-name"></h2>
+  <p id="d-sub" class="d-sub"></p>
+  <dl id="d-stats" class="d-stats"></dl>
+  <h3>How the value is built</h3>
+  <p id="d-breakdown" class="d-breakdown"></p>
+  <p id="d-recompute" class="d-recompute"></p>
+  <h3>Farm plan · 7 steps</h3>
+  <ol id="d-steps" class="d-steps"></ol>
+</aside>
+
+<div id="verify" hidden></div>
+
+<footer class="foot">
+  <p>Implied value is a model estimate from the snapshot's own figures, not a price and not a prediction that a token will launch. A protocol is listed as pre-token because its DefiLlama record carries no token, never as proof it has none.</p>
+  <p>Model: implied = TVL × category multiple × growth × maturity × chains. Category multiple: median live market-cap/TVL of the protocol's category (fewer than 3 live comparables → 0.205), clamped to [0.05, 1.00]. Growth: 7-day TVL change clamped to [−50%, +150%], weighted 0.6. Maturity: 0.55 + 0.45 × min(age, 1460d) / 1460. Chains: 1 + 0.03 × min(chains − 1, 6).</p>
+</footer>
+
+<script src="data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

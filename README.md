@@ -6,7 +6,7 @@
 
 [Token Radar on make.fun](https://make.fun/competitions/token-radar-01)
 
-Bounty page: [Build the best token launch radar](https://make.fun/bounty/token-radar-01)
+Bounty: [Build the best token launch radar](https://make.fun/bounty/token-radar-01) ($1,325 in USDC).
 
 A ranked board of pre-token DeFi protocols by implied token-launch value, built
 from a sealed DefiLlama snapshot (2026-11-14, 758 protocols). 178 protocols are
@@ -19,10 +19,11 @@ and shown on a separate tab.
 Implied value = TVL x category multiple x growth multiplier x maturity
 multiplier x chain multiplier.
 
-- **Category multiple**: the median live FDV/TVL of the protocol's own category
-  (live-token protocols in the snapshot), at least 3 live protocols or the
-  global median of 0.205 is used instead, clamped to [0.05, 1.00]. Computed
-  from the snapshot at build time, never hardcoded.
+- **Category multiple**: the median live market-cap/TVL of the protocol's own
+  category (live-token protocols in the snapshot; the snapshot carries market
+  cap, not FDV), at least 3 live protocols or the global median of 0.205 is
+  used instead, clamped to [0.05, 1.00]. Computed from the snapshot at build
+  time, never hardcoded.
 - **Growth**: 7-day TVL change, clamped to [-50, +150]%, weighted 0.6.
 - **Maturity**: 0.55 + 0.45 x min(age, 1460 days) / 1460. Unknown listing date
   counts as 365 days.
