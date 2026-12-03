@@ -6,6 +6,8 @@
 
 [Token Radar on make.fun](https://make.fun/competitions/token-radar-01)
 
+Bounty page: [Build the best token launch radar](https://make.fun/bounty/token-radar-01)
+
 A ranked board of pre-token DeFi protocols by implied token-launch value, built
 from a sealed DefiLlama snapshot (2026-11-14, 758 protocols). 178 protocols are
 scored: the full 40-protocol watchlist plus 138 early pre-token protocols below
